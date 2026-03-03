@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body class="">
+    <form  onsubmit="submitForm(event)" class="bg-pink-300 p-4 rounded-lg shadow-md">
+        <label >Name:</label>
+        <input type="text" id="name" ><br><br>
+
+        <label>Email:</label>
+        <input type="email" id="email"><br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password"><br><br>
+
+        <p id="message"></p>
+
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        
+
+        let formdata = [
+        {id: 1, name: "jhon", email: "jhon@example.com", password: "password123"}, 
+        {id: 2, name: "jane", email: "jane@example.com", password: "password456"},
+        ]    //    mock data
+
+        
+
+       function submitForm(event) {
+        event.preventDefault(); // prevents from refreshing the page on submit
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        const newUser = {
+            id: formdata.length + 1,
+            name: name,
+            email: email,
+            password: password            
+        };
+
+        
+        console.log(formdata);
+       
+
+        const messagePTag = document.getElementById('message');
+         messagePTag.textContent = "Form submitted successfully!";
+
+    //   for (let i = 0; i < emails.length; i++) {}
+
+      
+      if(formdata.find(user => user.email === email)) {
+        messagePTag.textContent = "Email already exists. Please use a different email.";
+      
+       
+
+      } else{
+         formdata.push(newUser);
+        messagePTag.textContent = "Form submitted successfully!";
+      
+      }};
+    
+        // const messagePTag = document.getElementById('message');
+        // messagePTag.textContent = "Form submitted successfully!";    
+       
+    </script>
+</body>
+</html>
+
